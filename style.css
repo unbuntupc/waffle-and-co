@@ -16,7 +16,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 main{max-width:980px;margin:auto;padding:16px 14px 40px}
 .view{display:none}.view.on{display:block}
 h1,h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;margin:4px 0 12px;font-size:30px;-webkit-text-stroke:1px #000;paint-order:stroke fill;color:#fff;text-shadow:2px 3px 0 #000}
-.car{position:relative;border:3px solid #000;border-radius:18px;overflow:hidden;background:#000;touch-action:pan-y}
+.car{position:relative;border:3px solid #000;border-radius:18px;overflow:hidden;background:#000;touch-action:pan-y pinch-zoom}
 .track{display:flex;transition:transform .35s ease}
 .track{align-items:flex-start}.car{transition:height .3s ease}.track img{flex:0 0 100%;width:100%;height:auto;display:block}
 
@@ -42,7 +42,7 @@ input,textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid #000;b
 @media (orientation:landscape) and (max-height:520px){#v-menu h1{display:none}.car{background:var(--bg)}.track img{height:calc(100vh - 82px);height:calc(100dvh - 82px);object-fit:contain}}
 .sl{flex:0 0 100%;position:relative}.rt{display:block;margin:0 auto;font-size:16px;padding:5px 18px}.rot .car{background:var(--bg)}.rot .track{height:100%}.rot .sl{height:100%}.rot .sl img{position:absolute;top:50%;left:50%;max-width:none;transform:translate(-50%,-50%) rotate(90deg);object-fit:contain}.rot h1{display:none}@media (orientation:landscape){.rt{display:none}}
 @media (orientation:landscape) and (max-height:520px){header{position:fixed;top:0;left:0;bottom:0;width:calc(150px + env(safe-area-inset-left,0px));flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:8px 10px 8px max(10px,env(safe-area-inset-left));box-shadow:4px 0 0 var(--line);overflow-y:auto}.top img{height:auto;width:100%;max-height:64px;object-fit:contain}nav{flex:none;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:6px}nav a{flex:none;width:100%;font-size:14px;padding:4px 6px}.info{margin-top:auto;text-align:center;white-space:normal}main{margin-left:calc(150px + env(safe-area-inset-left,0px));padding:8px 12px}.track img{height:calc(100vh - 22px);height:calc(100dvh - 22px)}#g{height:calc(100vh - 100px);height:calc(100dvh - 100px)}}
-@media (orientation:portrait){#lb img{height:auto;width:100%;margin:0 auto auto}.ar{position:fixed;top:55%}}
+@media (orientation:portrait){#lb img{height:auto;width:250%;max-width:none;margin:0;flex:none}.ar{position:fixed;top:55%}}
 .mini{border:2px solid #000;border-radius:50%;background:var(--yel);width:34px;height:34px;font-size:16px;cursor:pointer;padding:0}
 .hud{align-items:center}
 .gw{width:fit-content;max-width:none;margin:auto}
@@ -59,3 +59,103 @@ input,textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid #000;b
 .gc{background:var(--card);border:3px solid #000;border-radius:18px;padding:14px 8px;box-shadow:4px 5px 0 #000;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
 .gc span{font-size:40px}.gc b{font:400 18px "Lilita One",sans-serif}.gc small{font-size:12px}
 @media (prefers-reduced-motion:reduce){.track{transition:none}}
+
+/* Carte en texte (SEO + accessibilité) */
+.txt{margin-top:16px}
+.txt summary{cursor:pointer;font:400 20px "Lilita One",sans-serif;list-style-position:inside}
+.txt h2{font-size:24px;margin:18px 0 6px}
+.txt h3{font:400 18px "Lilita One",sans-serif;margin:12px 0 4px;color:var(--hd)}
+.txt ul{margin:0;padding-left:20px}
+.txt li{margin:2px 0}
+.txt b{white-space:nowrap}
+.txt p{margin:0 0 4px}
+
+/* Carte : 3 affiches en paysage, 4 pages redécoupées en portrait */
+.sl-p{display:none}
+@media (orientation:portrait){.sl-l{display:none}.sl-p{display:block}}
+
+/* Prix posés sur les affiches (valeurs dans prix.js) */
+.sl{position:relative}
+.px{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"SOFT" 100}
+.px-fonce{fill:#141414}
+.px-clair,.px-gros{fill:#fff;stroke:#000;paint-order:stroke fill;stroke-linejoin:round}
+.px-clair{stroke-width:.14em;filter:drop-shadow(.04em .06em 0 #000)}
+.px-gros{stroke-width:.12em;filter:drop-shadow(.05em .07em 0 #000)}
+.px-violet{fill:#fff;stroke:#9e4796;stroke-width:.12em;paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(.04em .06em 0 #9e4796)}
+/* Loupe : l'affiche et ses prix ensemble */
+#lb .lbw{position:relative;margin:auto;flex:none;height:max-content}
+#lb .lbw img{display:block}
+@media (orientation:portrait){#lb .lbw{width:250vw;margin:0;align-self:flex-start}#lb .lbw img{width:100%;height:auto}}
+
+/* Réseaux sociaux */
+.soc{display:flex;gap:6px;margin-left:10px}
+.sico{width:38px;height:38px;border-radius:50%;border:2px solid #000;display:grid;place-items:center;color:#fff;box-shadow:2px 3px 0 #000;transition:transform .15s}
+.sico:hover,.sbtn:hover{transform:translateY(-2px)}
+.sico svg{width:21px;height:21px}
+.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.sico.tt,.sbtn.tt{background:#111}
+.suis{margin-top:16px;text-align:center}
+.suis h2{margin-top:0}
+.suis p{margin:0;font-weight:800}
+.soc-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.sbtn{display:flex;align-items:center;gap:10px;padding:10px 22px;border:3px solid #000;border-radius:99px;color:#fff;text-decoration:none;font:400 21px "Lilita One",sans-serif;box-shadow:3px 4px 0 #000;transition:transform .15s}
+.sbtn svg{width:30px;height:30px;flex:none}
+.sbtn span{text-align:left;line-height:1.05}
+.sbtn small{display:block;font:800 13px Nunito,system-ui,sans-serif;opacity:.95}
+@media (max-width:520px){.sico{width:32px;height:32px}.sico svg{width:18px;height:18px}.soc{margin-left:6px}.sbtn{flex:1 1 100%;justify-content:center}}
+@media (orientation:landscape) and (max-height:520px){.soc{order:2;margin:6px 0 0;justify-content:center}}
+
+/* Téléphone : cadre noir arrondi autour des affiches, comme sur ordinateur */
+@media (max-width:520px){.car{margin:0;border:3px solid #000;border-radius:18px}}
+
+/* Carte en texte : petit lien discret, la carte s'affiche dans un cadre seulement une fois ouverte */
+.txt{margin-top:8px;text-align:center}
+.txt summary{display:inline-block;list-style:none;cursor:pointer;font:700 13px Nunito,system-ui,sans-serif;color:#8a6a82;text-decoration:underline;padding:4px 8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary:hover{color:#2a1024}
+.txt[open]{text-align:left;background:var(--card);border:3px solid #000;border-radius:18px;padding:12px 18px 18px;box-shadow:5px 6px 0 #000}
+.txt[open] summary{display:block;text-align:center}
+.gc img{height:64px;width:auto;object-fit:contain}
+
+/* Écran de fin des jeux */
+.ov .ovm{height:92px;width:auto}
+.ov .ovs{font:400 54px "Lilita One",sans-serif;line-height:1;color:#ffc21a;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
+.ov .ovmed{font:400 20px "Lilita One",sans-serif}
+.ov small{display:block}
+.ov .ovmed{display:flex;align-items:center;gap:8px}
+.ov .ovmd{height:52px;width:auto}
+
+/* Boutique de tenues */
+.shopcard{grid-column:1/-1;background:linear-gradient(135deg,#fff,#ffe6f5)}
+.shop{background:var(--card);border:3px solid #000;border-radius:18px;padding:14px;box-shadow:5px 6px 0 #000;text-align:center}
+.shop-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shop-top b{font:400 26px "Lilita One",sans-serif}
+.solde{font:400 20px "Lilita One",sans-serif;background:var(--yel);border:2px solid #000;border-radius:99px;padding:2px 12px}
+#shprev{display:block;margin:6px auto;width:200px;height:200px;background:radial-gradient(circle,#ffe6f5 0%,#fff 70%);border-radius:50%}
+.shtabs{display:flex;gap:6px;justify-content:center;margin:6px 0 10px}
+.shtabs button{font:400 17px "Lilita One",sans-serif;padding:5px 14px;border:2px solid #000;border-radius:99px;background:#fff;cursor:pointer}
+.shtabs button[aria-current="true"]{background:var(--hd);color:#fff}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.shitem{border:3px solid #000;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
+.shitem.on{background:#fff6cc}
+.shitem img{height:64px;width:auto;max-width:100%;object-fit:contain}
+.shitem b{font-size:14px}
+.shitem button{font:800 13px Nunito,sans-serif;border:2px solid #000;border-radius:99px;padding:4px 10px;background:var(--blue);cursor:pointer}
+.shitem button:disabled{opacity:.45;cursor:default}
+.shcode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.shcode input{width:200px;text-align:center}
+.shcode .btn{margin-top:0;font-size:17px;padding:6px 18px}
+.shmsg{font-weight:800;min-height:1.2em;margin:8px 0 0}
+/* écran par-dessus le jeu : plus opaque pour que le texte reste lisible sur le décor */
+.ov{background:rgba(255,255,255,.93)}
+.ov .tt{color:#c738a4;-webkit-text-stroke:0;text-shadow:none}
+.hudr{display:flex;gap:6px}
+
+/* Waffle Flap mis en avant dans l'accueil des jeux */
+.gc{position:relative}
+.gc.hot{border-color:#ff5a1f;box-shadow:4px 5px 0 #000,0 0 0 3px #ffc21a inset;background:linear-gradient(180deg,#fff 55%,#fff1d6)}
+.gc .flamme{position:absolute;top:-12px;right:-8px;font:400 15px "Lilita One",sans-serif;color:#fff;background:linear-gradient(135deg,#ff2d55,#ff8a00);border:2px solid #000;border-radius:99px;padding:2px 10px;box-shadow:2px 3px 0 #000;transform:rotate(6deg);animation:flamme 1.2s ease-in-out infinite}
+@keyframes flamme{0%,100%{transform:rotate(6deg) scale(1)}50%{transform:rotate(3deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.flamme{animation:none}}
+.ov .shopbtn{background:#fff;font-size:17px;padding:6px 18px}
+@media (max-width:520px){.gc .flamme{font-size:11px;padding:1px 7px;top:-9px;right:-4px}}
