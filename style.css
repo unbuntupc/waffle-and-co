@@ -150,6 +150,7 @@ input,textarea{width:100%;font:inherit;padding:10px 12px;border:3px solid #000;b
 .ov{background:rgba(255,255,255,.93)}
 .ov .tt{color:#c738a4;-webkit-text-stroke:0;text-shadow:none}
 .hudr{display:flex;gap:6px}
+#cb{font:800 12px Nunito,sans-serif;text-align:center;flex:1;min-width:0;line-height:1.2}
 
 /* Waffle Flap mis en avant dans l'accueil des jeux */
 .gc{position:relative}
