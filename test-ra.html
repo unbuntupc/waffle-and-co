@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test réalité augmentée – Waffle&Co</title>
+<style>
+body{margin:0;background:#ffe6f5;color:#2a1024;font:600 16px/1.5 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:0 0 6px}
+model-viewer{width:100%;height:60vh;background:#fff;border:3px solid #000;border-radius:18px}
+.b{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:800 18px system-ui;background:#c0399f;color:#fff;border:3px solid #000;border-radius:99px;padding:10px 22px;white-space:nowrap}
+.w{position:relative}
+p{margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+ <h1>Test : ma bouteille en taille réelle</h1>
+ <p>Ta bouteille scannée, à 21,5 cm de haut. Touche « Voir sur ma table », autorise la caméra, puis pointe le téléphone vers la table et bouge-le doucement.</p>
+ <div class="w">
+  <model-viewer src="assets/ar/bouteille-scan.glb" alt="Bouteille scannée" ar ar-modes="scene-viewer quick-look webxr" ar-scale="fixed" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1">
+   <button slot="ar-button" class="b" type="button">Voir sur ma table</button>
+  </model-viewer>
+ </div>
+ <p id="n">Chargement…</p>
+</main>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+var m=document.querySelector("model-viewer"),n=document.getElementById("n");
+m.addEventListener("load",function(){n.textContent=m.canActivateAR?"Ton téléphone est compatible : le bouton marche.":"Ce téléphone ou ce navigateur ne gère pas la réalité augmentée. Essaie avec Chrome sur Android, ou Safari sur iPhone."});
+m.addEventListener("error",function(){n.textContent="Le modèle ne se charge pas."});
+</script>
+</body>
+</html>
